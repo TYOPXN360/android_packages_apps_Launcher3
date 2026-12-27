@@ -22,7 +22,10 @@ import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.util.Log;
@@ -139,8 +142,8 @@ public class OverviewActionsView<T extends OverlayUICallbacks> extends FrameLayo
     /** Container for the action buttons below a focused, non-split Overview tile. */
     protected LinearLayout mActionButtons;
     /**
-     * Full label of each chip, keyed by view id, remembered when a label is dropped so that a later
-     * layout pass can put it back once there is room again.
+     * Full label of each chip, keyed by view id, so that a label that was dropped can be measured
+     * and put back once there is room again.
      */
     private final SparseArray<CharSequence> mChipLabels = new SparseArray<>();
 
@@ -311,68 +314,95 @@ public class OverviewActionsView<T extends OverlayUICallbacks> extends FrameLayo
             selectButton.setOnClickListener(this);
             selectButton.setVisibility(mSelect ? VISIBLE : GONE);
         }
+    }
 
-        fitActionButtons();
+    @Override
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        // Here and not after a layout: the row is measured again whenever the chips, their labels,
+        // the insets or the width of the screen change.
+        fitActionButtons(MeasureSpec.getSize(widthMeasureSpec) - getPaddingLeft()
+                - getPaddingRight());
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
     }
 
     /**
      * Keeps the chips inside the screen. The row is a centred wrap_content LinearLayout, so once
-     * three chips are visible with long labels in a wide locale it grows past the screen and the
-     * outermost chips get clipped, which is how the clear all chip disappears from overview. Measure
-     * the row and drop labels from the trailing chips until it fits, keeping the dropped label as the
-     * content description so accessibility and long press still name the chip.
+     * more chips are visible than fit with their labels it grows past the screen and the outermost
+     * ones get clipped. Drops labels from the trailing chips until the row fits; a chip without a
+     * label is a round icon that still says its name to accessibility and on a long press.
      */
-    private void fitActionButtons() {
-        if (mActionButtons == null) {
+    private void fitActionButtons(int width) {
+        if (mActionButtons == null || width <= 0) {
             return;
         }
-        mActionButtons.post(this::resolveActionButtonFit);
-    }
+        final Resources res = getResources();
+        final int gap = res.getDimensionPixelSize(R.dimen.overview_actions_button_spacing);
+        final int available =
+                width - 2 * res.getDimensionPixelSize(R.dimen.overview_actions_side_margin);
 
-    private void resolveActionButtonFit() {
-        if (mActionButtons == null || getWidth() == 0) {
-            return;
-        }
-        final int available = getWidth() - getPaddingLeft() - getPaddingRight();
+        int total = 0;
         for (int i = 0; i < mActionButtons.getChildCount(); i++) {
             final View child = mActionButtons.getChildAt(i);
-            if (!(child instanceof Button)) {
+            if (child.getVisibility() == GONE || !(child instanceof Button)) {
                 continue;
             }
-            final Button chip = (Button) child;
-            final CharSequence label = mChipLabels.get(chip.getId());
-            if (label != null && TextUtils.isEmpty(chip.getText())) {
-                chip.setText(label);
-            }
-        }
-        if (actionButtonsWidth() <= available) {
-            return;
+            total += (total == 0 ? 0 : gap) + chipWidth((Button) child, /* labelled= */ true);
         }
         for (int i = mActionButtons.getChildCount() - 1; i >= 0; i--) {
             final View child = mActionButtons.getChildAt(i);
-            if (!(child instanceof Button) || child.getVisibility() != VISIBLE) {
+            if (child.getVisibility() == GONE || !(child instanceof Button)) {
                 continue;
             }
             final Button chip = (Button) child;
-            final CharSequence label = chip.getText();
-            if (TextUtils.isEmpty(label)) {
-                continue;
+            final boolean labelled = total <= available;
+            if (!labelled) {
+                total -= chipWidth(chip, true) - chipWidth(chip, false);
             }
-            mChipLabels.put(chip.getId(), label);
-            chip.setContentDescription(label);
-            chip.setText(null);
-            if (actionButtonsWidth() <= available) {
-                break;
-            }
+            setChipLabelled(chip, labelled);
         }
-        mActionButtons.requestLayout();
     }
 
-    private int actionButtonsWidth() {
-        mActionButtons.measure(
-                MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED),
-                MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
-        return mActionButtons.getMeasuredWidth();
+    /** The full label of a chip, also while the chip does not show it. */
+    private CharSequence chipLabel(Button chip) {
+        CharSequence label = mChipLabels.get(chip.getId());
+        if (label == null) {
+            label = chip.getText();
+            mChipLabels.put(chip.getId(), label);
+        }
+        return label;
+    }
+
+    private int chipWidth(Button chip, boolean labelled) {
+        final Resources res = getResources();
+        final int height = res.getDimensionPixelSize(R.dimen.overview_actions_height);
+        if (!labelled) {
+            return height;
+        }
+        final Drawable icon = chip.getCompoundDrawablesRelative()[0];
+        final int content = (int) Math.ceil(Layout.getDesiredWidth(chipLabel(chip), chip.getPaint()))
+                + (icon == null ? 0 : icon.getBounds().width()
+                        + res.getDimensionPixelSize(R.dimen.overview_actions_button_icon_padding));
+        return Math.max(height, content + 2 * res.getDimensionPixelSize(
+                R.dimen.overview_actions_button_horizontal_padding));
+    }
+
+    private void setChipLabelled(Button chip, boolean labelled) {
+        final CharSequence label = chipLabel(chip);
+        if (TextUtils.isEmpty(label) || labelled != TextUtils.isEmpty(chip.getText())) {
+            return;
+        }
+        final Resources res = getResources();
+        final Drawable icon = chip.getCompoundDrawablesRelative()[0];
+        final int iconWidth = icon == null ? 0 : icon.getBounds().width();
+        final int padding = labelled
+                ? res.getDimensionPixelSize(R.dimen.overview_actions_button_horizontal_padding)
+                : Math.max(0, (chipWidth(chip, false) - iconWidth) / 2);
+        chip.setText(labelled ? label : null);
+        chip.setContentDescription(labelled ? null : label);
+        chip.setTooltipText(labelled ? null : label);
+        chip.setCompoundDrawablePadding(labelled
+                ? res.getDimensionPixelSize(R.dimen.overview_actions_button_icon_padding) : 0);
+        chip.setPaddingRelative(padding, chip.getPaddingTop(), padding, chip.getPaddingBottom());
     }
 
     /**
