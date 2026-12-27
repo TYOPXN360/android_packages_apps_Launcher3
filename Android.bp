@@ -348,6 +348,8 @@ android_library {
         "SystemUI-statsd",
         "Launcher3ResLib",
         "launcher-quickstep_protolog-groups",
+        // The look all ZeroOne apps share, from vendor/support
+        "ZeroOneExpressiveUI",
         // Compose dep
         "androidx.compose.runtime_runtime",
         "androidx.slice_slice-core",

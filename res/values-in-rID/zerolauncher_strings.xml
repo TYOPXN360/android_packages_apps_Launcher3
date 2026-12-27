@@ -39,73 +39,42 @@
     <string name="zl_meminfo_zram_used">ZRAM <xliff:g id="size" example="1,2 GB">%1$s</xliff:g> terpakai</string>
 
     <!-- Settings hub -->
-    <string name="zl_settings_hub_subtitle">Mesin ruang kerja &amp; gestur</string>
     <string name="zl_settings_metric_grid">Tata letak grid</string>
-    <string name="zl_settings_metric_icon_style">Gaya ikon</string>
-    <string name="zl_settings_metric_themed">Bertema</string>
-    <string name="zl_settings_metric_stock">Bawaan</string>
     <string name="zl_settings_quick_controls">Kontrol cepat</string>
-    <string name="zl_settings_lock_layout_summary">Cegah item dipindahkan</string>
     <string name="zl_settings_themed_icons">Ikon bertema</string>
-    <string name="zl_settings_themed_icons_short">Monokrom adaptif</string>
     <string name="zl_settings_dock_search">Penelusuran dok</string>
-    <string name="zl_settings_dock_search_short">Bilah penelusuran bawah</string>
-    <string name="zl_settings_configuration">Konfigurasi</string>
-    <string name="zl_settings_homescreen">Layar utama</string>
-    <string name="zl_settings_homescreen_summary">Tata letak, wallpaper, At a Glance, bilah penelusuran, dok</string>
-    <string name="zl_settings_icons">Ikon &amp; tema</string>
-    <string name="zl_settings_icons_summary">Skala ukuran, paket ikon, skala font</string>
     <string name="zl_settings_app_drawer">Laci aplikasi</string>
-    <string name="zl_settings_app_drawer_summary">Urutan, opasitas, gaya tata letak, tinggi baris</string>
-    <string name="zl_settings_recents">Terbaru &amp; multitasking</string>
-    <string name="zl_settings_recents_summary">Gaya ringkasan, gestur freeform, info memori</string>
-    <string name="zl_settings_misc">Sistem &amp; lain-lain</string>
-    <string name="zl_settings_misc_summary">Kedalaman blur, perlindungan burn-in, mulai ulang</string>
-    <string name="zl_settings_recents_title">Terbaru &amp; ringkasan</string>
     <string name="zl_settings_hidden_apps">Aplikasi tersembunyi</string>
     <string name="zl_settings_drawer_tabs">Tab laci</string>
 
     <!-- Settings: the search field of the hub and its results -->
     <string name="zl_settings_search_hint">Telusuri setelan</string>
     <string name="zl_settings_search_no_match">Tidak ada setelan yang cocok dengan \"<xliff:g id="query" example="blur">%1$s</xliff:g>\"</string>
-    <plurals name="zl_settings_search_results">
-        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> hasil</item>
-    </plurals>
 
     <!-- Settings: shared buttons and labels -->
-    <string name="zl_settings_back">Kembali</string>
     <string name="zl_settings_apply">Terapkan</string>
     <string name="zl_settings_delete">Hapus</string>
     <string name="zl_settings_name">Nama</string>
 
     <!-- Home screen settings -->
-    <string name="zl_home_desktop_layout">Tata letak layar utama</string>
     <string name="zl_home_lock_layout">Kunci tata letak layar utama</string>
     <string name="zl_home_lock_layout_summary">Cegah ikon dan widget dipindahkan atau ditambahkan</string>
     <string name="zl_home_landscape_summary">Layar utama tetap lanskap dengan tata letaknya sendiri. Tata letak potret kembali saat setelan ini nonaktif</string>
     <string name="zl_home_status_bar">Tampilkan bilah status</string>
     <string name="zl_home_status_bar_summary">Tampilkan ikon sistem di bagian atas</string>
     <string name="zl_home_dark_status_bar">Ikon bilah status gelap</string>
-    <string name="zl_home_dark_status_bar_summary">Paksa ikon bilah status gelap di layar utama</string>
     <string name="zl_home_icon_labels">Tampilkan label ikon</string>
     <string name="zl_home_icon_labels_summary">Tampilkan teks di bawah ikon aplikasi di layar utama</string>
-    <string name="zl_home_gestures">Gestur</string>
-    <string name="zl_home_double_tap_summary">Ketuk dua kali area kosong di layar utama untuk menjalankan tindakan di bawah</string>
     <string name="zl_home_double_tap_haptic">Getar saat ketuk dua kali</string>
     <string name="zl_home_double_tap_haptic_summary">Beri getaran saat ketuk dua kali dijalankan</string>
     <string name="zl_home_icon_tap_haptic">Getar saat ikon diketuk</string>
     <string name="zl_home_icon_tap_haptic_summary">Getaran ringan saat membuka aplikasi atau folder dari layar utama, dok, atau laci aplikasi</string>
     <string name="zl_home_pinch_in">Cubit ke dalam</string>
-    <string name="zl_home_pinch_in_summary">Cubit ke dalam di area kosong layar utama untuk menjalankan tindakan</string>
-    <string name="zl_gesture_sleep_summary">Layar langsung mati</string>
     <string name="zl_home_wallpaper">Wallpaper</string>
     <string name="zl_home_glance_google">At a Glance dari Google</string>
-    <string name="zl_home_glance_google_summary">Kalender, timer, cuaca, dan lainnya dari Android System Intelligence, seperti di Pixel. Tanpanya, item di atas yang dipakai</string>
-    <string name="zl_home_search_feed">Penelusuran &amp; feed</string>
     <string name="zl_home_google_feed">Halaman Google Feed</string>
     <string name="zl_home_google_feed_summary">Geser ke kiri untuk membuka Google Discover (layar -1)</string>
     <string name="zl_home_dock_search">Bilah penelusuran dok</string>
-    <string name="zl_home_dock_search_summary">Tampilkan bilah penelusuran Google di dok bawah</string>
     <string name="zl_home_search_opens_drawer">Bilah penelusuran membuka penelusuran laci</string>
     <string name="zl_home_search_opens_drawer_ios">Gaya laci iOS tidak punya laci aplikasi, jadi bilah ini membuka aplikasi Google</string>
     <string name="zl_home_search_opens_drawer_on">Telusuri aplikasi, setelan, pintasan, dan kontak di laci aplikasi</string>
@@ -118,7 +87,6 @@
     <string name="zl_dock_search_google_label">Cari di Google</string>
     <string name="zl_dock_search_apps_label">Cari aplikasi</string>
     <string name="zl_home_dock_style">Gaya dok &amp; penelusuran</string>
-    <string name="zl_home_dock_style_summary">Pilih antara dok standar, Glass, atau blur buram iOS 18</string>
     <string name="zl_home_dock_style_default">Default</string>
     <string name="zl_home_dock_style_default_summary">Bilah penelusuran lebar penuh gaya Pixel di bawah dok</string>
     <string name="zl_home_dock_style_glass">Glass</string>
@@ -129,7 +97,6 @@
     <string name="zl_home_dock_blur_intensity_summary">Atur tingkat blur untuk gaya Glass dan Blur (iOS 18) pada dok &amp; pil penelusuran</string>
     <string name="zl_home_folder">Folder</string>
     <string name="zl_home_folder_style">Gaya folder</string>
-    <string name="zl_home_folder_style_summary">Pilih antara folder standar, Glass, blur buram iOS 18, atau HyperOS</string>
     <string name="zl_home_folder_style_default">Default</string>
     <string name="zl_home_folder_style_default_summary">Latar folder tema bawaan standar</string>
     <string name="zl_home_folder_style_glass">Glass</string>
@@ -156,52 +123,30 @@
 
     <!-- Page transition effects -->
     <string name="zl_home_page_transition">Efek animasi geser</string>
-    <string name="zl_home_page_transition_summary">Gaya animasi saat menggeser antar halaman layar utama atau feed</string>
     <string name="zl_page_effect_default">Bawaan</string>
-    <string name="zl_page_effect_default_summary">Geser datar standar</string>
     <string name="zl_page_effect_depth">Depth</string>
-    <string name="zl_page_effect_depth_summary">Lapisan kedalaman halus</string>
     <string name="zl_page_effect_cube_out">Kubus Luar</string>
-    <string name="zl_page_effect_cube_out_summary">Rotasi kubus 3D keluar</string>
     <string name="zl_page_effect_cube_in">Kubus Dalam</string>
-    <string name="zl_page_effect_cube_in_summary">Rotasi kubus 3D cekung</string>
     <string name="zl_page_effect_stack">Tumpukan Kartu</string>
-    <string name="zl_page_effect_stack_summary">Halaman menumpuk seperti kartu</string>
     <string name="zl_page_effect_zoom">Zoom</string>
-    <string name="zl_page_effect_zoom_summary">Efek zoom keluar &amp; pudar</string>
     <string name="zl_page_effect_accordion">Akordeon</string>
-    <string name="zl_page_effect_accordion_summary">Lipatan horizontal di tepi</string>
     <string name="zl_page_effect_windmill">Kincir</string>
-    <string name="zl_page_effect_windmill_summary">Lengkungan putar dari bawah</string>
 
     <!-- App opening & closing animation styles -->
     <string name="zl_home_app_open_style">Animasi buka &amp; tutup aplikasi</string>
-    <string name="zl_home_app_open_style_summary">Pilih gaya animasi saat membuka dan menutup aplikasi ke ikon</string>
-    <string name="zl_home_app_open_wallpaper_zoom">Zoom wallpaper saat transisi aplikasi</string>
-    <string name="zl_home_app_open_wallpaper_zoom_summary">Efek zoom in &amp; zoom out wallpaper secara halus saat buka dan tutup aplikasi</string>
     <string name="zl_app_open_default">Bawaan</string>
-    <string name="zl_app_open_default_summary">Kurva standar AOSP / Pixel</string>
     <string name="zl_app_open_coloros">ColorOS</string>
-    <string name="zl_app_open_coloros_summary">Lengkung elastis halus &amp; zoom dalam</string>
     <string name="zl_app_open_ios">iOS</string>
-    <string name="zl_app_open_ios_summary">Pegas organik mulus alami</string>
     <string name="zl_app_open_hyperos">HyperOS</string>
-    <string name="zl_app_open_hyperos_summary">Cepat, responsif &amp; bertenaga</string>
     <string name="zl_app_open_oneui">One UI</string>
-    <string name="zl_app_open_oneui_summary">Kurva-S lembut saat mendarat</string>
     <string name="zl_app_open_turbo">Turbo</string>
-    <string name="zl_app_open_turbo_summary">Super cepat &amp; minimalis</string>
 
     <!-- Icons and theming settings -->
-    <string name="zl_icons_live_preview">Pratinjau langsung</string>
     <string name="zl_icons_preview_phone">Telepon</string>
     <string name="zl_icons_preview_messages">Pesan</string>
     <string name="zl_icons_preview_browser">Browser</string>
     <string name="zl_icons_shape">Bentuk ikon</string>
-    <string name="zl_icons_shape_summary">Lingkaran, squircle, tetesan air, dan lainnya</string>
-    <string name="zl_icons_scale">Skala &amp; dimensi</string>
     <string name="zl_icons_label_size">Ukuran font label</string>
-    <string name="zl_icons_adaptive">Gaya adaptif</string>
     <string name="zl_icons_pack_summary">Terapkan ikon dari paket ikon yang terinstal</string>
     <string name="zl_icons_themed_summary">Ikon monokrom yang diwarnai mengikuti warna wallpaper</string>
     <string name="zl_icons_dots_summary">Diatur di setelan notifikasi sistem</string>
@@ -218,18 +163,11 @@
     <string name="zl_drawer_search_bottom">Dok bawah</string>
     <string name="zl_drawer_search_bottom_summary">Mudah dijangkau ibu jari dengan satu tangan</string>
     <string name="zl_drawer_search_hidden_summary">Tanpa bilah penelusuran di laci aplikasi</string>
-    <string name="zl_drawer_organization">Penataan &amp; tata letak</string>
     <string name="zl_drawer_auto_organize">Penataan Otomatis Pintar</string>
     <string name="zl_drawer_auto_organize_summary">Kelompokkan aplikasi ke folder kategori pintar (Game, Sosial, Media, Alat) di bagian atas</string>
-    <string name="zl_drawer_hidden_apps_summary">Sembunyikan aplikasi dari laci aplikasi dan penelusurannya</string>
-    <string name="zl_drawer_hidden_apps_count"><xliff:g id="count" example="3">%1$d</xliff:g> disembunyikan dari laci aplikasi dan penelusurannya</string>
-    <string name="zl_drawer_tabs_on">Aktif: tab Anda sendiri dan kategori aplikasi di atas daftar</string>
-    <string name="zl_drawer_tabs_off">Nonaktif: kelompokkan aplikasi ke dalam tab di atas daftar</string>
     <string name="zl_drawer_sorting">Urutan aplikasi</string>
     <string name="zl_drawer_search_placement">Posisi penelusuran</string>
-    <string name="zl_drawer_dimensions">Dimensi &amp; opasitas</string>
     <string name="zl_drawer_row_height">Tinggi baris vertikal</string>
-    <string name="zl_drawer_behavior">Perilaku &amp; tipografi</string>
     <string name="zl_drawer_scrollbar">Scrollbar cepat</string>
     <string name="zl_drawer_scrollbar_summary">Indeks abjad di tepi kanan</string>
     <string name="zl_drawer_labels">Tampilkan label aplikasi</string>
@@ -237,7 +175,6 @@
     <string name="zl_drawer_two_line_labels">Izinkan label dua baris</string>
     <string name="zl_drawer_two_line_labels_summary">Nama aplikasi yang panjang ditampilkan dalam dua baris</string>
     <string name="zl_drawer_dark_text">Teks label gelap</string>
-    <string name="zl_drawer_dark_text_summary">Paksa teks hitam untuk latar terang berkontras tinggi</string>
     <string name="zl_drawer_open_keyboard">Buka keyboard saat laci digeser</string>
     <string name="zl_drawer_open_keyboard_summary">Langsung fokus ke kolom penelusuran saat laci dibuka</string>
 
@@ -245,11 +182,8 @@
     <string name="zl_hidden_apps_header">Aplikasi yang dicentang hilang dari laci aplikasi dan penelusurannya. Ikonnya di layar utama tetap ada.</string>
 
     <!-- Drawer tabs settings -->
-    <string name="zl_tabs_card">Tab</string>
     <string name="zl_tabs_show">Tampilkan tab</string>
-    <string name="zl_tabs_show_summary">Deretan tab di bawah bilah penelusuran laci aplikasi. Tekan lama tab untuk kembali ke sini.</string>
     <string name="zl_tabs_category">Tab kategori</string>
-    <string name="zl_tabs_category_summary">Satu tab tambahan per kategori aplikasi, sama dengan kategori Penataan Otomatis Pintar</string>
     <string name="zl_tabs_yours">Tab Anda</string>
     <plurals name="zl_tabs_app_count">
         <item quantity="other"><xliff:g id="count" example="5">%1$d</xliff:g> aplikasi</item>
@@ -267,29 +201,20 @@
     <string name="zl_recents_assistant_overlay">Overlay asisten</string>
     <string name="zl_recents_assistant_overlay_summary"><xliff:g id="assistant" example="Gemini">%1$s</xliff:g>, ditampilkan di atas aplikasi saat ini</string>
     <string name="zl_recents_assistant_none">Belum ada yang dipilih di aplikasi default</string>
-    <string name="zl_recents_style_default_summary">Carousel tugas AOSP yang digulir horizontal</string>
     <string name="zl_recents_layout">Tata letak ringkasan</string>
     <string name="zl_recents_hold_nav">Tahan di mana saja pada bilah navigasi</string>
     <string name="zl_recents_hold_nav_summary">Sentuh lama bagian mana pun dari bilah gestur bawah, tidak hanya bagian tengahnya</string>
     <string name="zl_recents_corner_swipe">Geser dari sudut bawah</string>
-    <string name="zl_recents_corner_swipe_summary">Overlay asisten atau Circle to Search</string>
     <string name="zl_recents_assistant_app">Aplikasi asisten digital</string>
     <string name="zl_recents_assistant_app_summary">Pilih Gemini, ChatGPT, Claude, atau asisten lain di aplikasi default</string>
-    <string name="zl_recents_actions">Tindakan &amp; telemetri</string>
     <string name="zl_recents_meminfo_summary">Tampilkan penggunaan RAM di bilah bawah aplikasi terbaru</string>
     <string name="zl_recents_zram_summary">Tambahkan penggunaan ZRAM ke info memori</string>
     <string name="zl_recents_scroll_haptic">Getar saat menggulir</string>
     <string name="zl_recents_scroll_haptic_summary">Getaran halus saat berhenti di setiap tugas terbaru</string>
-    <string name="zl_recents_screenshot">Tindakan screenshot cepat</string>
-    <string name="zl_recents_screenshot_summary">Ambil screenshot tugas aktif langsung dari ringkasan</string>
-    <string name="zl_recents_clear_all">Tombol hapus semua</string>
-    <string name="zl_recents_clear_all_summary">Tampilkan tombol untuk menutup semua tugas terbaru</string>
-    <string name="zl_recents_select_summary">Bekukan layar dan pilih teksnya, lalu salin, bagikan, atau telusuri. Gambar dan game tidak punya teks untuk dipilih</string>
     <string name="zl_recents_card_opacity">Opasitas latar kartu</string>
 
     <!-- Miscellaneous settings -->
     <string name="zl_misc_motion">Gerakan</string>
-    <string name="zl_misc_motion_summary">Tenang, Standar, atau Ekspresif</string>
     <string name="zl_misc_motion_calm">Tenang</string>
     <string name="zl_misc_motion_calm_summary">Langsung diam, tanpa memantul balik</string>
     <string name="zl_misc_motion_standard">Standar</string>
@@ -301,28 +226,21 @@
     <string name="zl_misc_bouncy_summary">Efek karet saat menarik melewati ujung layar utama atau laci aplikasi. Launcher akan dimulai ulang</string>
     <string name="zl_misc_bounce_strength">Kekuatan pantulan</string>
     <string name="zl_misc_animation_speed">Kecepatan animasi</string>
-    <string name="zl_misc_render_effects">Efek visual</string>
     <string name="zl_misc_blur_radius">Radius blur latar</string>
     <string name="zl_misc_transparency">Transparansi</string>
     <string name="zl_misc_translucency">Tembus pandang permukaan</string>
     <string name="zl_misc_translucency_solid">Padat</string>
-    <string name="zl_misc_translucency_summary">Mengatur laci aplikasi, dok, dan aplikasi terbaru sekaligus. Setiap permukaan tetap punya opasitasnya sendiri, jadi laci tetap lebih transparan daripada dok.</string>
-    <string name="zl_misc_oled">Perawatan layar OLED</string>
     <string name="zl_misc_burn_in">Perlindungan burn-in bilah navigasi</string>
-    <string name="zl_misc_burn_in_summary">Geser sedikit piksel pil bilah navigasi secara berkala untuk mencegah retensi gambar OLED</string>
     <string name="zl_misc_burn_in_interval">Interval pergeseran piksel</string>
-    <string name="zl_misc_maintenance">Pemeliharaan</string>
     <string name="zl_misc_backup">Cadangkan tata letak &amp; setelan</string>
     <string name="zl_misc_backup_summary">Simpan tata letak layar utama dan semua setelan ZeroLauncher ke file</string>
     <string name="zl_misc_restore">Pulihkan dari cadangan</string>
     <string name="zl_misc_restore_summary">Ganti tata letak dan setelan dengan cadangan yang tersimpan</string>
     <string name="zl_misc_restart">Mulai ulang ZeroLauncher</string>
-    <string name="zl_misc_restart_summary">Inisialisasi ulang ruang kerja, muat ulang cache ikon, dan kosongkan memori</string>
     <string name="zl_misc_restore_dialog_title">Pulihkan cadangan?</string>
     <string name="zl_misc_restore_dialog_message">Tata letak layar utama dan setelan saat ini akan diganti dengan cadangan yang Anda pilih, lalu ZeroLauncher dimulai ulang.</string>
     <string name="zl_misc_restore_dialog_pick">Pilih cadangan</string>
     <string name="zl_misc_restart_dialog_title">Mulai ulang ZeroLauncher?</string>
-    <string name="zl_misc_restart_dialog_message">Proses launcher akan langsung dimulai ulang untuk memuat ulang semua resource dan konfigurasi.</string>
 
     <!-- App drawer search: the section headers and the contacts permission row -->
     <string name="zl_search_contacts">Kontak</string>
@@ -330,4 +248,137 @@
     <string name="zl_search_contacts_permission_summary">Izinkan akses ke kontak Anda</string>
     <!-- The Settings section header, used only when the label of the Settings app cannot be read -->
     <string name="zl_search_settings_fallback">Setelan</string>
+
+    <!-- Settings pages -->
+    <string name="zl_home_dock_corner_radius">Radius sudut dock</string>
+    <string name="zl_home_label_pill">Latar buram di belakang label ikon</string>
+    <string name="zl_front_title">Ketuk bagian layar yang mau diubah</string>
+    <string name="zl_scene_home">Layar utama</string>
+    <string name="zl_front_home">Di layar utama</string>
+    <string name="zl_front_drawer">Di laci aplikasi</string>
+    <string name="zl_front_recents">Di aplikasi terbaru</string>
+    <string name="zl_front_everywhere">Di mana saja</string>
+    <string name="zl_page_icons">Ikon</string>
+    <string name="zl_page_folders">Folder</string>
+    <string name="zl_page_dock">Dock dan pencarian</string>
+    <string name="zl_page_layout">Tata letak</string>
+    <string name="zl_page_drawer">Gaya dan pencarian</string>
+    <string name="zl_page_drawer_look">Tampilan dan label</string>
+    <string name="zl_page_recents">Gaya dan gestur</string>
+    <string name="zl_page_buttons">Tombol</string>
+    <string name="zl_page_gestures">Gestur dan getaran</string>
+    <string name="zl_page_motion">Animasi</string>
+    <string name="zl_page_effects">Blur dan transparansi</string>
+    <string name="zl_page_care">Cadangan dan perawatan</string>
+    <string name="zl_on">Aktif</string>
+    <string name="zl_off">Nonaktif</string>
+    <string name="zl_glance_state">Aktif, di bagian atas</string>
+    <string name="zl_icons_state_own">Ikon %1$s, warna aslinya</string>
+    <string name="zl_icons_state_themed">Ikon %1$s, bertema</string>
+    <string name="zl_dock_state">%1$s, tanpa kolom pencarian</string>
+    <string name="zl_dock_state_search">%1$s, dengan kolom pencarian</string>
+    <string name="zl_layout_state">Grid %1$s</string>
+    <string name="zl_layout_state_locked">Grid %1$s, terkunci</string>
+    <string name="zl_wallpaper_moves">Bergerak bersama halaman</string>
+    <string name="zl_wallpaper_still">Diam</string>
+    <string name="zl_labels_on">Dengan label</string>
+    <string name="zl_labels_off">Tanpa label</string>
+    <string name="zl_hidden_none">Tidak ada yang disembunyikan</string>
+    <string name="zl_hidden_count">%1$d disembunyikan</string>
+    <string name="zl_buttons_none">Tanpa tombol</string>
+    <string name="zl_gestures_state">Ketuk dua kali: %1$s</string>
+    <string name="zl_gestures_state_off">Ketuk dua kali nonaktif</string>
+    <string name="zl_effects_live">Blur langsung</string>
+    <string name="zl_effects_still">Blur dari wallpaper diam</string>
+    <string name="zl_care_state">Simpan, pulihkan, mulai ulang</string>
+    <string name="zl_about_layout">Grid, halaman, dan bilah status Anda.</string>
+    <string name="zl_about_wallpaper">Cara wallpaper bergerak di belakang ikon.</string>
+    <string name="zl_about_gestures">Apa yang terjadi saat Anda mengetuk atau mencubit tempat kosong.</string>
+    <string name="zl_about_motion">Cara aplikasi, halaman, dan laci bergerak.</string>
+    <string name="zl_about_effects">Makin sedikit blur, makin ringan untuk GPU.</string>
+    <string name="zl_about_care">Tata letak Anda aman saat ponsel direset.</string>
+    <string name="zl_needs_google">Butuh aplikasi Google sebagai aplikasi sistem</string>
+    <string name="zl_what_it_does">Yang dilakukan</string>
+    <string name="zl_glance_shows">Yang ditampilkan</string>
+    <string name="zl_glance_google_note">Kalender, timer, dan lainnya, seperti di Pixel</string>
+    <string name="zl_glance_weather">Cuaca</string>
+    <string name="zl_glance_look">Tampilan</string>
+    <string name="zl_icons_size_group">Ukuran dan nama</string>
+    <string name="zl_icons_style_group">Gaya</string>
+    <string name="zl_shapes_all">Tampilkan semua bentuk</string>
+    <string name="zl_label_pill_note">Lebih mudah dibaca di wallpaper yang ramai</string>
+    <string name="zl_lawn_note">Mencakup lebih banyak aplikasi daripada set Pixel. Terlihat setelah ponsel dimulai ulang dan ikon bertema dimatikan lalu dinyalakan</string>
+    <string name="zl_folder_look">Tampilan</string>
+    <string name="zl_dock_search_group">Kolom pencarian</string>
+    <string name="zl_dock_search_note">Di bagian bawah layar utama</string>
+    <string name="zl_layout_home">Layar utama</string>
+    <string name="zl_grid_note">Membuka Wallpaper &amp; gaya</string>
+    <string name="zl_layout_bar">Bilah status</string>
+    <string name="zl_dark_bar_note">Untuk wallpaper terang</string>
+    <string name="zl_top_shadow_note">Membuat bilah status tetap terbaca</string>
+    <string name="zl_wallpaper_change">Ganti dengan cepat</string>
+    <string name="zl_wallpaper_movement">Gerakan</string>
+    <string name="zl_wallpaper_scroll_note">Ikut bergerak saat halaman digeser</string>
+    <string name="zl_short_parallax_note">Gerakan penuh, juga saat halamannya sedikit</string>
+    <string name="zl_wallpaper_zoom_note">Memperbesar saat membuka aplikasi, laci, atau aplikasi terbaru</string>
+    <string name="zl_drawer_ios_note">Semua aplikasi ada di layar utama, tidak ada laci terpisah.</string>
+    <string name="zl_drawer_use">Saat dipakai</string>
+    <string name="zl_drawer_no_search">Tanpa kolom pencarian</string>
+    <string name="zl_tabs_show_note">Sebaris tab di bawah kolom pencarian</string>
+    <string name="zl_tabs_ios_note">Laci gaya iOS tidak punya tab</string>
+    <string name="zl_tabs_category_note">Satu tab untuk game, sosial, media, dan lainnya</string>
+    <string name="zl_tabs_hint">Tekan lama tab di laci untuk kembali ke sini.</string>
+    <string name="zl_tab_all">Semua</string>
+    <string name="zl_tab_games">Game</string>
+    <string name="zl_tab_tools">Alat</string>
+    <string name="zl_tab_about">Nyalakan aplikasi yang masuk ke tab ini.</string>
+    <string name="zl_tab_moved">Tab dipindahkan</string>
+    <string name="zl_look_labels">Label</string>
+    <string name="zl_look_background">Latar belakang</string>
+    <string name="zl_look_icons">Ikon</string>
+    <string name="zl_dark_text_note">Untuk latar belakang terang</string>
+    <string name="zl_custom_color_note">Satu untuk tema terang dan satu untuk tema gelap</string>
+    <string name="zl_recents_swipes">Geseran pada aplikasi</string>
+    <string name="zl_swipe_lock_note">Aplikasi yang dikunci tetap ada saat semua dibersihkan</string>
+    <string name="zl_recents_edge">Dari tepi bawah</string>
+    <string name="zl_recents_feel">Rasa</string>
+    <string name="zl_buttons_show">Tampilkan tombol ini</string>
+    <string name="zl_button_screenshot_note">Dari aplikasi di tengah</string>
+    <string name="zl_button_select_note">Pilih, salin, dan bagikan teksnya</string>
+    <string name="zl_button_lens_note">Cari yang ada di gambar</string>
+    <string name="zl_button_clear_note">Menutup semua aplikasi terbaru</string>
+    <string name="zl_button_keep">Pertahankan aplikasi yang dipakai</string>
+    <string name="zl_button_keep_note">Bersihkan semua akan melewatinya</string>
+    <string name="zl_buttons_memory">Memori</string>
+    <string name="zl_gestures_empty">Di tempat kosong</string>
+    <string name="zl_gestures_vibration">Getaran</string>
+    <string name="zl_double_tap_note">Menjalankan tindakan di bawah</string>
+    <string name="zl_app_open_note">Animasi yang sama dengan di ZeroOne Hub.</string>
+    <string name="zl_motion_fine">Penyetelan halus</string>
+    <string name="zl_response_note">Seberapa cepat semuanya bereaksi</string>
+    <string name="zl_effects_blur">Blur</string>
+    <string name="zl_live_blur">Blur langsung</string>
+    <string name="zl_live_blur_on">Mengikuti yang bergerak di belakangnya. Memakai lebih banyak GPU di 120 Hz</string>
+    <string name="zl_live_blur_off">Sekarang memakai wallpaper diam, lebih hemat daya</string>
+    <string name="zl_translucency_note">Laci aplikasi, dock, dan aplikasi terbaru sekaligus</string>
+    <string name="zl_care_layout">Tata letak dan setelan</string>
+    <string name="zl_care_screen">Perawatan layar</string>
+    <string name="zl_restart_note">Kalau ada yang terlihat aneh. Hanya sebentar</string>
+    <string name="zl_restart_ask">Layar utama hilang sebentar lalu muncul lagi. Tidak ada yang hilang.</string>
+    <string name="zl_burn_in_note">Menggeser bilah gestur satu piksel sesekali</string>
+    <string name="zl_seconds">%1$d dtk</string>
+    <string name="zl_color_code">Kode warna</string>
+    <string name="zl_apps_none">Tidak ada aplikasi bernama “%1$s”</string>
+    <string name="zl_app_hidden">%1$s disembunyikan</string>
+    <string name="zl_app_shown">%1$s muncul lagi</string>
+    <string name="zl_misc_backup_word">Cadangan</string>
+    <string name="zl_app_camera">Kamera</string>
+    <string name="zl_app_music">Musik</string>
+    <string name="zl_app_maps">Peta</string>
+    <string name="zl_app_mail">Surel</string>
+    <string name="zl_app_photos">Foto</string>
+    <string name="zl_app_clock">Jam</string>
+    <string name="zl_app_calendar">Kalender</string>
+    <string name="zl_app_files">File</string>
+    <string name="zl_app_settings">Setelan</string>
 </resources>

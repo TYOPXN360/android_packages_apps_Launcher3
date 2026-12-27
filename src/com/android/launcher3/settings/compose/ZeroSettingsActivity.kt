@@ -9,58 +9,18 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.VisibilityThreshold
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.dp
+import androidx.activity.enableEdgeToEdge
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.SessionCommitReceiver
 import com.android.launcher3.allapps.AppDrawerStyle
 import com.android.launcher3.settings.compose.data.LayoutBackup
-import com.android.launcher3.settings.compose.data.rememberBooleanPref
-import com.android.launcher3.settings.compose.data.rememberIntPref
-import com.android.launcher3.settings.compose.screens.AppDrawerSettingsScreen
-import com.android.launcher3.settings.compose.screens.DrawerTabAppsScreen
-import com.android.launcher3.settings.compose.screens.DrawerTabsScreen
-import com.android.launcher3.settings.compose.screens.HomeScreenSettingsScreen
-import com.android.launcher3.settings.compose.screens.HiddenAppsScreen
-import com.android.launcher3.settings.compose.screens.HubScreen
-import com.android.launcher3.settings.compose.screens.IconsSettingsScreen
-import com.android.launcher3.settings.compose.screens.MiscSettingsScreen
-import com.android.launcher3.settings.compose.screens.RecentsSettingsScreen
-import com.android.launcher3.settings.compose.screens.SettingsSubscreen
-import com.android.launcher3.settings.compose.screens.depth
-import com.android.launcher3.settings.compose.screens.parent
-import com.android.launcher3.settings.compose.theme.ZeroLauncherTheme
+import org.zeroone.support.expressive.ZeroOneExpressiveTheme
 
 /**
- * Main Settings Activity for ZeroLauncher built on Material 3 Expressive & Jetpack Compose.
- * Adopts the Bento Grid modular design language from ZeroEngine on onyx.
+ * The settings of the launcher. They share their look and their parts with Settings and the other
+ * ZeroOne apps, see ZeroOneExpressiveUI in vendor/support.
  */
 class ZeroSettingsActivity : ComponentActivity() {
 
@@ -84,22 +44,13 @@ class ZeroSettingsActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         LauncherPrefs.getPrefs(this).registerOnSharedPreferenceChangeListener(prefListener)
 
-        val initialScreen = parseInitialScreen(intent?.getStringExtra("root_key"))
-
         setContent {
-            ZeroLauncherTheme {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.surfaceContainer
-                ) {
-                    ZeroSettingsApp(
-                        initialScreen = initialScreen,
-                        onFinish = { finish() }
-                    )
-                }
+            ZeroOneExpressiveTheme {
+                SettingsApp(rootKey = intent?.getStringExtra("root_key"), onFinish = ::finish)
             }
         }
     }
@@ -114,19 +65,6 @@ class ZeroSettingsActivity : ComponentActivity() {
     override fun onDestroy() {
         super.onDestroy()
         LauncherPrefs.getPrefs(this).unregisterOnSharedPreferenceChangeListener(prefListener)
-    }
-
-    private fun parseInitialScreen(rootKey: String?): SettingsSubscreen {
-        return when (rootKey?.lowercase()) {
-            "home_screen", "homescreen" -> SettingsSubscreen.HOMESCREEN
-            "icons", "theming" -> SettingsSubscreen.ICONS
-            "app_drawer", "drawer" -> SettingsSubscreen.APP_DRAWER
-            "recents", "overview" -> SettingsSubscreen.RECENTS
-            "misc", "miscellaneous" -> SettingsSubscreen.MISC
-            "hidden_apps" -> SettingsSubscreen.HIDDEN_APPS
-            "drawer_tabs" -> SettingsSubscreen.DRAWER_TABS
-            else -> SettingsSubscreen.HUB
-        }
     }
 
     private companion object {
@@ -183,118 +121,5 @@ class ZeroSettingsActivity : ComponentActivity() {
             LauncherPrefs.BOUNCY_STRENGTH,
             LauncherPrefs.BOUNCY_SPEED,
         ).map { it.sharedPrefKey }.toSet()
-    }
-}
-
-@Composable
-fun ZeroSettingsApp(
-    initialScreen: SettingsSubscreen,
-    onFinish: () -> Unit
-) {
-    var currentScreen by remember { mutableStateOf(initialScreen) }
-    // Kept here, not in the hub, so it is still there after opening a result and coming back
-    var searchQuery by remember { mutableStateOf("") }
-    // The drawer tab DRAWER_TAB_APPS shows
-    var editingTabId by remember { mutableStateOf("") }
-    val bouncy by rememberBooleanPref("pref_bouncy_animations", false)
-    val bouncyStrength by rememberIntPref("pref_bouncy_strength", 100)
-    val bouncySpeed by rememberIntPref("pref_bouncy_speed", 100)
-    // Mirrors BouncyAnimations, read live so the sliders preview on this screen.
-    val speed = bouncySpeed / 100f
-    val slideSpec = spring(
-        dampingRatio = if (bouncy) (1f - 0.3f * bouncyStrength / 100f).coerceIn(0.4f, 1f)
-        else Spring.DampingRatioNoBouncy,
-        stiffness = Spring.StiffnessMediumLow * if (bouncy) speed * speed else 1f,
-        visibilityThreshold = IntOffset.VisibilityThreshold
-    )
-
-    BackHandler {
-        if (currentScreen != SettingsSubscreen.HUB) {
-            currentScreen = currentScreen.parent
-        } else if (searchQuery.isNotEmpty()) {
-            searchQuery = ""
-        } else {
-            onFinish()
-        }
-    }
-
-    AnimatedContent(
-        targetState = currentScreen,
-        transitionSpec = {
-            if (targetState.depth > initialState.depth) {
-                // Navigate forward
-                (slideInHorizontally(slideSpec) { width -> width / 3 } + fadeIn())
-                    .togetherWith(slideOutHorizontally(slideSpec) { width -> -width / 3 } + fadeOut())
-            } else {
-                // Navigate back
-                (slideInHorizontally(slideSpec) { width -> -width / 3 } + fadeIn())
-                    .togetherWith(slideOutHorizontally(slideSpec) { width -> width / 3 } + fadeOut())
-            }
-        },
-        label = "settings_navigation"
-    ) { screen ->
-        when (screen) {
-            SettingsSubscreen.HUB -> {
-                HubScreen(
-                    onNavigate = { currentScreen = it },
-                    searchQuery = searchQuery,
-                    onSearchQueryChange = { searchQuery = it },
-                    modifier = Modifier
-                        .windowInsetsPadding(
-                            WindowInsets.safeDrawing.only(
-                                WindowInsetsSides.Top + WindowInsetsSides.Horizontal
-                            )
-                        )
-                        .padding(horizontal = 16.dp, vertical = 8.dp)
-                )
-            }
-            SettingsSubscreen.HOMESCREEN -> {
-                HomeScreenSettingsScreen(
-                    onBack = { currentScreen = SettingsSubscreen.HUB }
-                )
-            }
-            SettingsSubscreen.ICONS -> {
-                IconsSettingsScreen(
-                    onBack = { currentScreen = SettingsSubscreen.HUB }
-                )
-            }
-            SettingsSubscreen.APP_DRAWER -> {
-                AppDrawerSettingsScreen(
-                    onBack = { currentScreen = SettingsSubscreen.HUB },
-                    onOpenHiddenApps = { currentScreen = SettingsSubscreen.HIDDEN_APPS },
-                    onOpenDrawerTabs = { currentScreen = SettingsSubscreen.DRAWER_TABS }
-                )
-            }
-            SettingsSubscreen.DRAWER_TABS -> {
-                DrawerTabsScreen(
-                    onBack = { currentScreen = SettingsSubscreen.APP_DRAWER },
-                    onEditTab = { id ->
-                        editingTabId = id
-                        currentScreen = SettingsSubscreen.DRAWER_TAB_APPS
-                    }
-                )
-            }
-            SettingsSubscreen.DRAWER_TAB_APPS -> {
-                DrawerTabAppsScreen(
-                    tabId = editingTabId,
-                    onBack = { currentScreen = SettingsSubscreen.DRAWER_TABS }
-                )
-            }
-            SettingsSubscreen.HIDDEN_APPS -> {
-                HiddenAppsScreen(
-                    onBack = { currentScreen = SettingsSubscreen.APP_DRAWER }
-                )
-            }
-            SettingsSubscreen.RECENTS -> {
-                RecentsSettingsScreen(
-                    onBack = { currentScreen = SettingsSubscreen.HUB }
-                )
-            }
-            SettingsSubscreen.MISC -> {
-                MiscSettingsScreen(
-                    onBack = { currentScreen = SettingsSubscreen.HUB }
-                )
-            }
-        }
     }
 }
