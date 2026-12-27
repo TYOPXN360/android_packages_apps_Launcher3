@@ -237,7 +237,8 @@ public class DragView extends FrameLayout {
     public void setItemInfo(final ItemInfo info) {
         if (ITEM_TYPE_FOLDER == info.itemType
                && info instanceof FolderInfo
-               && ((FolderInfo) info).folderStyle != FOLDER_STYLE_CIRCLE) {
+               && (((FolderInfo) info).folderStyle != FOLDER_STYLE_CIRCLE
+                       || info.spanX > 1 || info.spanY > 1)) {
              mIsAdaptiveIcon = false;
              return;
         }

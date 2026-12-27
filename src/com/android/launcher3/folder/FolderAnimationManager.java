@@ -50,7 +50,6 @@ import com.android.launcher3.anim.PropertyResetListener;
 import com.android.launcher3.apppairs.AppPairIcon;
 import com.android.launcher3.celllayout.CellLayoutLayoutParams;
 import com.android.launcher3.graphics.ShapeDelegate;
-import com.android.launcher3.graphics.ThemeManager;
 import com.android.launcher3.views.BaseDragLayer;
 
 import java.util.List;
@@ -236,15 +235,7 @@ public class FolderAnimationManager implements FolderAnimationCreator {
         }
         play(a, getAnimator(mFolder.mFooter, ALPHA, 0, 1f), footerStartDelay, footerAlphaDuration);
 
-        ShapeDelegate shapeDelegate;
-        if (mPreviewBackground.isHyperOsRoundedSquare()) {
-            shapeDelegate = new ShapeDelegate.RoundedSquare(
-                    PreviewBackground.HYPEROS_SHAPE_RADIUS_RATIO);
-        } else if (mFolderIcon.getFolderStyle() == LauncherSettings.Favorites.FOLDER_STYLE_GRID) {
-            shapeDelegate = new ShapeDelegate.RoundedSquare(0.3f);
-        } else {
-            shapeDelegate = ThemeManager.INSTANCE.get(mContext).getFolderShape();
-        }
+        ShapeDelegate shapeDelegate = mPreviewBackground.getRevealShape();
         // Create reveal animator for the folder background
         play(a, shapeDelegate.createRevealAnimator(
                 mFolder, startRect, endRect, finalRadius, !mIsOpening));

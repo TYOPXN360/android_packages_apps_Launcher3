@@ -82,7 +82,6 @@ import com.android.launcher3.DropTarget;
 import com.android.launcher3.ExtendedEditText;
 import com.android.launcher3.Flags;
 import com.android.launcher3.Launcher;
-import com.android.launcher3.LauncherSettings;
 import com.android.launcher3.OnAlarmListener;
 import com.android.launcher3.R;
 import com.android.launcher3.ShortcutAndWidgetContainer;
@@ -959,17 +958,9 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
         boolean shouldUseSpringMotion = Flags.enableLauncherIconShapes()
                 && Flags.enableExpressiveFolderExpansion();
         if (shouldUseSpringMotion) {
-            ShapeDelegate shapeDelegate;
-            if (mFolderIcon != null && mFolderIcon.getFolderBackground().isHyperOsRoundedSquare()) {
-                shapeDelegate = new ShapeDelegate.RoundedSquare(
-                        PreviewBackground.HYPEROS_SHAPE_RADIUS_RATIO);
-            } else if (mFolderIcon != null
-                    && mFolderIcon.getFolderStyle() == LauncherSettings.Favorites.FOLDER_STYLE_GRID) {
-                shapeDelegate = new ShapeDelegate.RoundedSquare(0.3f);
-            } else {
-                shapeDelegate = ThemeManager.INSTANCE.get(mActivityContext.asContext())
-                        .getFolderShape();
-            }
+            ShapeDelegate shapeDelegate = mFolderIcon != null
+                    ? mFolderIcon.getFolderBackground().getRevealShape()
+                    : ThemeManager.INSTANCE.get(mActivityContext.asContext()).getFolderShape();
             return new FolderAnimationSpringBuilderManager(
                     this, shapeDelegate, mLauncherDelegate
             );

@@ -602,7 +602,6 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
                     return mGridLayoutRule;
                 case LauncherSettings.Favorites.FOLDER_STYLE_CIRCLE:
                     return mCircleLayoutRule;
-                case LauncherSettings.Favorites.FOLDER_STYLE_QUADRANT:
                 default:
                     return mPreviewLayoutRule;
             }
@@ -641,27 +640,22 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
     }
 
     /**
-     * True when this folder uses the HyperOS rounded-square layout (either selected
-     * explicitly per-folder or inherited via the global HyperOS folder style).
-     */
-    public boolean isHyperOsLayout() {
-        int style = getFolderStyle();
-        if (style == LauncherSettings.Favorites.FOLDER_STYLE_HYPEROS) {
-            return true;
-        }
-        return style == LauncherSettings.Favorites.FOLDER_STYLE_QUADRANT
-                && FolderStyle.isHyperOs(getContext());
-    }
-
-    /**
-     * True when preview items should be laid out by {@link HyperOsFolderLayoutRule}, including any
-     * non-cover expanded folder (2x1, 1x2, 3x1, 2x2, 3x2, ...).
+     * True when preview items are laid out by {@link HyperOsFolderLayoutRule}: with the HyperOS
+     * style chosen for this folder or, when nothing was chosen for it, in the settings, and in
+     * enlarged folders nothing was chosen for.
      */
     public boolean usesExpandedGridLayout() {
-        if (isEnlarged() && getFolderStyle() != LauncherSettings.Favorites.FOLDER_STYLE_COVER) {
-            return true;
+        switch (getFolderStyle()) {
+            case LauncherSettings.Favorites.FOLDER_STYLE_HYPEROS:
+                return true;
+            case LauncherSettings.Favorites.FOLDER_STYLE_DEFAULT:
+                return isEnlarged() || FolderStyle.isHyperOs(getContext());
+            case LauncherSettings.Favorites.FOLDER_STYLE_QUADRANT:
+                // Four places fill a circle. A long folder has room for rows of icons instead.
+                return getActiveSpanX() != getActiveSpanY();
+            default:
+                return false;
         }
-        return isHyperOsLayout();
     }
 
     public void invalidatePreviewDrawingParams() {
@@ -671,19 +665,29 @@ public class FolderIcon extends FrameLayout implements FloatingIconViewCompanion
     }
 
     public int getFolderStyle() {
-        return mInfo != null ? mInfo.folderStyle : LauncherSettings.Favorites.FOLDER_STYLE_QUADRANT;
+        return mInfo != null ? mInfo.folderStyle : LauncherSettings.Favorites.FOLDER_STYLE_DEFAULT;
+    }
+
+    /** The style this folder looks like, also when none was chosen for it. */
+    public int getShownFolderStyle() {
+        int style = getFolderStyle();
+        if (style != LauncherSettings.Favorites.FOLDER_STYLE_DEFAULT) {
+            return style;
+        }
+        return usesExpandedGridLayout()
+                ? LauncherSettings.Favorites.FOLDER_STYLE_HYPEROS
+                : LauncherSettings.Favorites.FOLDER_STYLE_QUADRANT;
     }
 
     public int getMaxPreviewItems() {
-        if (isEnlarged() && getFolderStyle() != LauncherSettings.Favorites.FOLDER_STYLE_COVER) {
-            return getActiveSpanX() * getActiveSpanY();
-        }
-        if (isHyperOsLayout()) {
-            return HyperOsFolderLayoutRule.MAX_NUM_ITEMS_IN_PREVIEW;
+        if (usesExpandedGridLayout()) {
+            return isEnlarged()
+                    ? getActiveSpanX() * getActiveSpanY()
+                    : HyperOsFolderLayoutRule.MAX_NUM_ITEMS_IN_PREVIEW;
         }
         switch (getFolderStyle()) {
             case LauncherSettings.Favorites.FOLDER_STYLE_GRID:
-                return GridFolderLayoutRule.MAX_NUM_ITEMS_IN_PREVIEW;
+                return GridFolderLayoutRule.maxItems(getActiveSpanX(), getActiveSpanY());
             case LauncherSettings.Favorites.FOLDER_STYLE_CIRCLE:
                 return CircleFolderLayoutRule.MAX_NUM_ITEMS_IN_PREVIEW;
             case LauncherSettings.Favorites.FOLDER_STYLE_COVER:

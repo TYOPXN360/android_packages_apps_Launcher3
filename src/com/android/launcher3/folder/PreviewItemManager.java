@@ -283,6 +283,13 @@ public class PreviewItemManager {
             mIcon.mHyperOsLayoutRule.setGridSpan(spanX, spanY, workspaceIconSize);
             mIcon.mHyperOsLayoutRule.setAvailableDimensions(
                     mIcon.mBackground.previewWidth, mIcon.mBackground.previewHeight);
+            // The round ends of a long folder leave less room in its corners
+            mIcon.mHyperOsLayoutRule.setRoundEnds(
+                    folderStyle == LauncherSettings.Favorites.FOLDER_STYLE_QUADRANT);
+            mIcon.mGridLayoutRule.setGrid(spanX, spanY,
+                    mIcon.mBackground.previewWidth, mIcon.mBackground.previewHeight);
+            mIcon.mCircleLayoutRule.setAvailableDimensions(
+                    mIcon.mBackground.previewWidth, mIcon.mBackground.previewHeight);
             updatePreviewItems(false);
         }
     }
@@ -347,8 +354,10 @@ public class PreviewItemManager {
     }
 
     private boolean usesMiniIconCluster() {
+        int style = mIcon.getFolderStyle();
         return mIcon.usesExpandedGridLayout()
-                || mIcon.getFolderStyle() == LauncherSettings.Favorites.FOLDER_STYLE_QUADRANT;
+                || style == LauncherSettings.Favorites.FOLDER_STYLE_DEFAULT
+                || style == LauncherSettings.Favorites.FOLDER_STYLE_QUADRANT;
     }
 
     private void drawIndicatorDots(Canvas canvas, PreviewItemDrawingParams params, PointF offset) {
@@ -504,9 +513,8 @@ public class PreviewItemManager {
         }
         int style = mIcon.getFolderStyle();
         if (style == LauncherSettings.Favorites.FOLDER_STYLE_GRID) {
-            return totalItems > GridFolderLayoutRule.MAX_NUM_ITEMS_IN_PREVIEW
-                    ? GridFolderLayoutRule.MAX_NUM_ITEMS_IN_PREVIEW - 1
-                    : -1;
+            int maxItems = mIcon.getMaxPreviewItems();
+            return totalItems > maxItems ? maxItems - 1 : -1;
         } else if (style == LauncherSettings.Favorites.FOLDER_STYLE_CIRCLE) {
             return totalItems > CircleFolderLayoutRule.MAX_NUM_ITEMS_IN_PREVIEW
                     ? CircleFolderLayoutRule.MAX_NUM_ITEMS_IN_PREVIEW

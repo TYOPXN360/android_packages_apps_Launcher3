@@ -84,7 +84,7 @@ public class FolderInfo extends CollectionInfo {
 
     public int options;
 
-    public int folderStyle = LauncherSettings.Favorites.FOLDER_STYLE_QUADRANT;
+    public int folderStyle = LauncherSettings.Favorites.FOLDER_STYLE_DEFAULT;
 
     public String coverText;
 

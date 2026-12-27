@@ -95,7 +95,7 @@ class FolderStylePickerSheet(context: Context, attrs: AttributeSet?) :
         composeView.setContent {
             FolderStylePickerTheme {
                 FolderStylePicker(
-                    initialStyle = folderInfo.folderStyle,
+                    initialStyle = folderIcon.shownFolderStyle,
                     initialCoverText = folderInfo.coverText ?: DEFAULT_COVER_EMOJI,
                     onStyleSelected = { style, coverText ->
                         updateFolderStyle(style, coverText)
@@ -119,8 +119,9 @@ class FolderStylePickerSheet(context: Context, attrs: AttributeSet?) :
     }
 
     private fun updateFolderStyle(style: Int, coverText: String?) {
-        val info = mFolderInfo ?: return
         val icon = mFolderIcon ?: return
+        // The icon draws its own info, which can be a newer one than the menu was opened with
+        val info = icon.mInfo ?: mFolderInfo ?: return
 
         info.folderStyle = style
         info.coverText = coverText

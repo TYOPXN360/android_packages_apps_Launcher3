@@ -102,6 +102,7 @@ class FolderAnimationSpringBuilderManager(
                 val visibleCount =
                     when {
                         folderIcon.usesExpandedGridLayout() ||
+                            style == LauncherSettings.Favorites.FOLDER_STYLE_DEFAULT ||
                             style == LauncherSettings.Favorites.FOLDER_STYLE_QUADRANT -> {
                             val maxSlots = folderIcon.maxPreviewItems
                             if (maxSlots > 0 && pageIcons.size > maxSlots) {
@@ -111,11 +112,8 @@ class FolderAnimationSpringBuilderManager(
                             }
                         }
                         style == LauncherSettings.Favorites.FOLDER_STYLE_GRID -> {
-                            if (folder.itemCount > GridFolderLayoutRule.MAX_NUM_ITEMS_IN_PREVIEW) {
-                                GridFolderLayoutRule.MAX_NUM_ITEMS_IN_PREVIEW - 1
-                            } else {
-                                GridFolderLayoutRule.MAX_NUM_ITEMS_IN_PREVIEW
-                            }
+                            val maxItems = folderIcon.maxPreviewItems
+                            if (folder.itemCount > maxItems) maxItems - 1 else maxItems
                         }
                         style == LauncherSettings.Favorites.FOLDER_STYLE_CIRCLE -> {
                             if (folder.itemCount > CircleFolderLayoutRule.MAX_NUM_ITEMS_IN_PREVIEW) {

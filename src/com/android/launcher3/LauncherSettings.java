@@ -337,11 +337,16 @@ public class LauncherSettings {
          */
         public static final String FOLDER_STYLE = "folderStyle";
 
-        public static final int FOLDER_STYLE_QUADRANT = 0;
+        /**
+         * Nothing was chosen for this folder: it looks as the launcher's settings say, and gets
+         * the grid of full size icons when it is enlarged.
+         */
+        public static final int FOLDER_STYLE_DEFAULT = 0;
         public static final int FOLDER_STYLE_GRID = 1;
         public static final int FOLDER_STYLE_CIRCLE = 2;
         public static final int FOLDER_STYLE_COVER = 3;
         public static final int FOLDER_STYLE_HYPEROS = 4;
+        public static final int FOLDER_STYLE_QUADRANT = 5;
 
         /**
          * Stores the cover text for the folder.

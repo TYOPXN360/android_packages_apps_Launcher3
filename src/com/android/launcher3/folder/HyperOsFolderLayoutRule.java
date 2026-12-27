@@ -32,6 +32,7 @@ public class HyperOsFolderLayoutRule extends ClippedFolderIconLayoutRule {
     private static final float EXPANDED_SINGLE_AXIS_PAD_RATIO = 0.12f;
     private static final float EXPANDED_MULTI_AXIS_PAD_RATIO = 0.16f;
     private static final float EXPANDED_MIN_GAP_RATIO = 0.12f;
+    private static final float ROUND_END_INSET_RATIO = 0.06f;
 
     /** Mini-cluster proportions matching PreviewItemManager.drawQuadrantMiniIcons (HyperOS). */
     private static final float MINI_CLUSTER_SPACING_RATIO = 0.10f;
@@ -46,10 +47,30 @@ public class HyperOsFolderLayoutRule extends ClippedFolderIconLayoutRule {
     private int mGridCols = DEFAULT_GRID_SIZE;
     private int mGridRows = DEFAULT_GRID_SIZE;
     private float mWorkspaceIconSizePx;
+    private boolean mHasRoundEnds;
 
     public void setAvailableDimensions(int width, int height) {
         mAvailableWidth = width;
         mAvailableHeight = height;
+    }
+
+    /** Keeps the icons of a folder with round ends out of its corners. */
+    public void setRoundEnds(boolean hasRoundEnds) {
+        mHasRoundEnds = hasRoundEnds;
+    }
+
+    private float availableWidth() {
+        return (mAvailableWidth > 0 ? mAvailableWidth : mAvailableSpace) - 2f * roundEndInset();
+    }
+
+    private float availableHeight() {
+        return (mAvailableHeight > 0 ? mAvailableHeight : mAvailableSpace) - 2f * roundEndInset();
+    }
+
+    private float roundEndInset() {
+        // One row of icons ends as round as the folder does
+        return mHasRoundEnds && mSpanX > 1 && mSpanY > 1
+                ? mAvailableSpace * ROUND_END_INSET_RATIO : 0f;
     }
 
     public void setGridSpan(int spanX, int spanY, float workspaceIconSizePx) {
@@ -108,8 +129,8 @@ public class HyperOsFolderLayoutRule extends ClippedFolderIconLayoutRule {
     @Override
     public PreviewItemDrawingParams computePreviewItemDrawingParams(int index, int curNumItems,
             PreviewItemDrawingParams params) {
-        float availW = mAvailableWidth > 0 ? mAvailableWidth : mAvailableSpace;
-        float availH = mAvailableHeight > 0 ? mAvailableHeight : mAvailableSpace;
+        float availW = availableWidth();
+        float availH = availableHeight();
         float totalScale = scaleForItem(curNumItems, 0);
         float iconSizeScaled = mIconSize * totalScale;
 
@@ -176,8 +197,8 @@ public class HyperOsFolderLayoutRule extends ClippedFolderIconLayoutRule {
             col = cols - 1 - col;
         }
 
-        float transX = startX + col * stepX;
-        float transY = startY + row * stepY;
+        float transX = roundEndInset() + startX + col * stepX;
+        float transY = roundEndInset() + startY + row * stepY;
 
         if (params == null) {
             params = new PreviewItemDrawingParams(transX, transY, totalScale);
@@ -227,9 +248,7 @@ public class HyperOsFolderLayoutRule extends ClippedFolderIconLayoutRule {
     @Override
     public float scaleForItem(int numItems, int page) {
         if (isExpandedSpan() && !(mSpanX == 2 && mSpanY == 2) && mIconSize > 0f) {
-            float availW = mAvailableWidth > 0 ? mAvailableWidth : mAvailableSpace;
-            float availH = mAvailableHeight > 0 ? mAvailableHeight : mAvailableSpace;
-            return computeExpandedSlotSize(availW, availH) / mIconSize;
+            return computeExpandedSlotSize(availableWidth(), availableHeight()) / mIconSize;
         }
         return ICON_RATIO * mBaselineIconScale;
     }

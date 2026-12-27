@@ -20,11 +20,22 @@ public class CircleFolderLayoutRule extends ClippedFolderIconLayoutRule {
 
     public static final int MAX_NUM_ITEMS_IN_PREVIEW = 7;
     private static final int PERIMETER_ICONS = 6;
+    /** From the edge to the middle of an icon on the ring, of the shorter side. */
+    private static final float RING_INSET_RATIO = 0.18f;
+
+    private int mWidth;
+    private int mHeight;
+
+    /** The ring gets as long as the folder. */
+    public void setAvailableDimensions(int width, int height) {
+        mWidth = width;
+        mHeight = height;
+    }
 
     @Override
     public void init(int availableSpace, float intrinsicIconSize, boolean rtl, int numFolderColumns) {
         super.init(availableSpace, intrinsicIconSize, rtl, numFolderColumns);
-        mRadius = availableSpace * 0.32f;
+        mRadius = availableSpace * (0.5f - RING_INSET_RATIO);
     }
 
     public void init(int availableSpace, float intrinsicIconSize) {
@@ -36,9 +47,10 @@ public class CircleFolderLayoutRule extends ClippedFolderIconLayoutRule {
             PreviewItemDrawingParams params) {
         float totalScale = scaleForItem(curNumItems, 0);
         float iconSizeScaled = mIconSize * totalScale;
-        float centerX = mAvailableSpace / 2f;
-        float centerY = mAvailableSpace / 2f;
-        
+        float centerX = (mWidth > 0 ? mWidth : mAvailableSpace) / 2f;
+        float centerY = (mHeight > 0 ? mHeight : mAvailableSpace) / 2f;
+        float inset = mAvailableSpace * RING_INSET_RATIO;
+
         float transX;
         float transY;
         
@@ -54,8 +66,8 @@ public class CircleFolderLayoutRule extends ClippedFolderIconLayoutRule {
                  }
             }
 
-            transX = (float) (centerX + mRadius * Math.cos(angle) - iconSizeScaled / 2f);
-            transY = (float) (centerY + mRadius * Math.sin(angle) - iconSizeScaled / 2f);
+            transX = (float) (centerX + (centerX - inset) * Math.cos(angle) - iconSizeScaled / 2f);
+            transY = (float) (centerY + (centerY - inset) * Math.sin(angle) - iconSizeScaled / 2f);
         }
 
         if (params == null) {

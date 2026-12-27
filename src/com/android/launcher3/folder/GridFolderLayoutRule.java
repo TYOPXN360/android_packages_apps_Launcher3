@@ -16,36 +16,57 @@
 
 package com.android.launcher3.folder;
 
+/** Many small icons: three by three in a square folder, more along the longer side of others. */
 public class GridFolderLayoutRule extends ClippedFolderIconLayoutRule {
 
-    public static final int MAX_NUM_ITEMS_IN_PREVIEW = 9;
+    /** Icons along the shorter side, unless the folder is more cells wide than that. */
     private static final int GRID_SIZE = 3;
+    /** What the icons along the shorter side take of it together. */
+    private static final float ICONS_RATIO = 0.84f;
 
-    @Override
-    public void init(int availableSpace, float intrinsicIconSize, boolean rtl, int numFolderColumns) {
-        super.init(availableSpace, intrinsicIconSize, rtl, numFolderColumns);
+    private int mColumns = GRID_SIZE;
+    private int mRows = GRID_SIZE;
+    private int mWidth;
+    private int mHeight;
+
+    private static int countAlong(int span, int otherSpan) {
+        int shorter = Math.max(1, Math.min(span, otherSpan));
+        return Math.max(GRID_SIZE, shorter) * Math.max(1, span) / shorter;
     }
 
-    public void init(int availableSpace, float intrinsicIconSize) {
-        init(availableSpace, intrinsicIconSize, false, 0);
+    /** How many places a folder of this many cells has. */
+    public static int maxItems(int spanX, int spanY) {
+        return countAlong(spanX, spanY) * countAlong(spanY, spanX);
+    }
+
+    public void setGrid(int spanX, int spanY, int width, int height) {
+        mColumns = countAlong(spanX, spanY);
+        mRows = countAlong(spanY, spanX);
+        mWidth = width;
+        mHeight = height;
     }
 
     @Override
     public PreviewItemDrawingParams computePreviewItemDrawingParams(int index, int curNumItems,
             PreviewItemDrawingParams params) {
+        float width = mWidth > 0 ? mWidth : mAvailableSpace;
+        float height = mHeight > 0 ? mHeight : mAvailableSpace;
         float totalScale = scaleForItem(curNumItems, 0);
         float iconSizeScaled = mIconSize * totalScale;
-        float spacing = (mAvailableSpace - (GRID_SIZE * iconSizeScaled)) / (GRID_SIZE + 1);
-        
-        int row = index / GRID_SIZE;
-        int col = index % GRID_SIZE;
+        float spacingX = (width - mColumns * iconSizeScaled) / (mColumns + 1);
+        float spacingY = (height - mRows * iconSizeScaled) / (mRows + 1);
+
+        // What has no place of its own goes to the last one
+        int place = Math.min(index, mColumns * mRows - 1);
+        int row = place / mColumns;
+        int col = place % mColumns;
 
         if (mIsRtl) {
-            col = GRID_SIZE - 1 - col;
+            col = mColumns - 1 - col;
         }
 
-        float transX = spacing + col * (iconSizeScaled + spacing);
-        float transY = spacing + row * (iconSizeScaled + spacing);
+        float transX = spacingX + col * (iconSizeScaled + spacingX);
+        float transY = spacingY + row * (iconSizeScaled + spacingY);
 
         if (params == null) {
             params = new PreviewItemDrawingParams(transX, transY, totalScale);
@@ -58,15 +79,13 @@ public class GridFolderLayoutRule extends ClippedFolderIconLayoutRule {
     @Override
     public PreviewItemDrawingParams computeSpringAnimationItemParams(int index, int numItemsInPage,
             int page, int numFolderColumns, PreviewItemDrawingParams params) {
-        int clampedIndex = (page == 0 && index < MAX_NUM_ITEMS_IN_PREVIEW)
-                ? index
-                : MAX_NUM_ITEMS_IN_PREVIEW - 1;
-        return computePreviewItemDrawingParams(clampedIndex, numItemsInPage, params);
+        int place = page == 0 ? index : mColumns * mRows - 1;
+        return computePreviewItemDrawingParams(place, numItemsInPage, params);
     }
 
     @Override
     public float scaleForItem(int numItems, int page) {
-        return 0.28f * mBaselineIconScale;
+        return ICONS_RATIO / Math.min(mColumns, mRows) * mBaselineIconScale;
     }
 
     @Override
