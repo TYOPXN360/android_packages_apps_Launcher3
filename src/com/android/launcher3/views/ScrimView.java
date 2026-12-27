@@ -21,16 +21,18 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Rect;
-import android.graphics.drawable.ColorDrawable;
 import android.util.AttributeSet;
 import android.view.View;
 
+import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.Px;
 import androidx.core.graphics.ColorUtils;
 
 import com.android.launcher3.Insettable;
+import com.android.launcher3.R;
 import com.android.launcher3.util.SystemUiController;
+import com.android.launcher3.util.Themes;
 
 import java.util.ArrayList;
 
@@ -38,9 +40,16 @@ import java.util.ArrayList;
  * Simple scrim which draws a flat color
  */
 public class ScrimView extends View implements Insettable {
-    private static final float STATUS_BAR_COLOR_FORCE_UPDATE_THRESHOLD = 0.9f;
+    /** Up to this luminance white has a contrast of 4.5:1 or more, above it black has. */
+    private static final double DARK_LUMINANCE = 0.183;
+    /** A scrim fainter than this leaves the system bars to what is behind it. */
+    private static final float MIN_ALPHA_FOR_SYSTEM_BARS = 0.1f;
+    /** What a wallpaper is taken for: only its hint is known here. */
+    private static final int BRIGHT_WALLPAPER = 0xFFE6E6E6;
+    private static final int OTHER_WALLPAPER = 0xFF404040;
 
     private final ArrayList<Runnable> mOpaquenessListeners = new ArrayList<>(1);
+    private final int mWallpaperColor;
     private SystemUiController mSystemUiController;
     private ScrimDrawingController mDrawingController;
     private int mBackgroundColor;
@@ -50,6 +59,8 @@ public class ScrimView extends View implements Insettable {
 
     public ScrimView(Context context, AttributeSet attrs) {
         super(context, attrs);
+        mWallpaperColor = Themes.getAttrBoolean(context, R.attr.isWorkspaceDarkText)
+                ? BRIGHT_WALLPAPER : OTHER_WALLPAPER;
         setFocusable(false);
     }
 
@@ -115,17 +126,25 @@ public class ScrimView extends View implements Insettable {
     }
 
     private void updateSysUiColors() {
-        // Use a light system UI (dark icons) if all apps is behind at least half of the
-        // status bar.
-        final float threshold = STATUS_BAR_COLOR_FORCE_UPDATE_THRESHOLD;
-        boolean forceChange = getVisibility() == VISIBLE
-                && getAlpha() > threshold
-                && (Color.alpha(mBackgroundColor) / 255f) > threshold;
-        if (forceChange) {
-            getSystemUiController().updateUiState(UI_STATE_SCRIM_VIEW, !isScrimDark());
-        } else {
+        final float alpha = getAlpha() * Color.alpha(mBackgroundColor) / 255f;
+        if (getVisibility() != VISIBLE || alpha < MIN_ALPHA_FOR_SYSTEM_BARS) {
             getSystemUiController().updateUiState(UI_STATE_SCRIM_VIEW, 0);
+            return;
         }
+        // The scrim can have any color and opacity, so what counts is how it looks in the end
+        int ground = blend(mBackgroundColor, alpha, mWallpaperColor);
+        if (mDrawingController != null) {
+            final int layer = mDrawingController.getColorBelowStatusBar();
+            // It slides in while the scrim fades in
+            ground = blend(layer, alpha * Color.alpha(layer) / 255f, ground);
+        }
+        getSystemUiController().updateUiState(UI_STATE_SCRIM_VIEW,
+                ColorUtils.calculateLuminance(ground) > DARK_LUMINANCE);
+    }
+
+    private static int blend(int color, float alpha, int ground) {
+        return ColorUtils.compositeColors(
+                ColorUtils.setAlphaComponent(color, Math.round(alpha * 255)), ground);
     }
 
     private void dispatchVisibilityListenersIfNeeded() {
@@ -147,22 +166,13 @@ public class ScrimView extends View implements Insettable {
         return mSystemUiController;
     }
 
-    private boolean isScrimDark() {
-        if (!(getBackground() instanceof ColorDrawable)) {
-            throw new IllegalStateException(
-                    "ScrimView must have a ColorDrawable background, this one has: "
-                            + getBackground());
-        }
-        return ColorUtils.calculateLuminance(
-                ((ColorDrawable) getBackground()).getColor()) < 0.5f;
-    }
-
     /**
      * Sets drawing controller. Invalidates ScrimView if drawerController has changed.
      */
     public void setDrawingController(ScrimDrawingController drawingController) {
         if (mDrawingController != drawingController) {
             mDrawingController = drawingController;
+            updateSysUiColors();
             invalidate();
         }
     }
@@ -187,6 +197,12 @@ public class ScrimView extends View implements Insettable {
      * A Utility interface allowing for other surfaces to draw on ScrimView
      */
     public interface ScrimDrawingController {
+
+        /** The color it draws below the status bar, transparent when it stays clear of it. */
+        @ColorInt
+        default int getColorBelowStatusBar() {
+            return Color.TRANSPARENT;
+        }
 
         /** Draw scrim view on canvas with scale. */
         default void drawOnScrimWithScale(Canvas canvas, float scale) {

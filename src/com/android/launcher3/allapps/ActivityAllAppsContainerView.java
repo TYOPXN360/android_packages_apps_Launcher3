@@ -2033,6 +2033,11 @@ public class ActivityAllAppsContainerView<T extends Context & ActivityContext>
     }
 
     @Override
+    public int getColorBelowStatusBar() {
+        return isFullscreenStyle() ? getBackgroundColor() : Color.TRANSPARENT;
+    }
+
+    @Override
     public void drawOnScrimWithScaleAndBottomOffset(
             Canvas canvas, float scale, @Px int bottomOffsetPx) {
         if (isFullscreenStyle()) {
