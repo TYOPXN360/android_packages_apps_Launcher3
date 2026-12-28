@@ -15,12 +15,18 @@
  */
 package com.android.quickstep;
 
+import static com.android.launcher3.util.Executors.IMMEDIATE_EXECUTOR;
+import static com.android.launcher3.util.Executors.THREAD_POOL_EXECUTOR;
+
+import android.animation.AnimationPacer;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.graphics.ImageDecoder;
+import android.net.Uri;
 import android.os.Looper;
 import android.os.Trace;
 import android.os.UserManager;
+import android.provider.Settings;
 import android.util.Log;
 import android.view.SurfaceControl;
 import android.view.ThreadedRenderer;
@@ -29,6 +35,7 @@ import android.view.ViewRootImpl;
 import com.android.launcher3.BuildConfig;
 import com.android.launcher3.MainProcessInitializer;
 import com.android.launcher3.R;
+import com.android.launcher3.util.SettingsCache;
 import com.android.quickstep.util.QuickstepProtoLogGroup;
 import com.android.systemui.shared.system.InteractionJankMonitorWrapper;
 
@@ -40,6 +47,10 @@ import javax.inject.Inject;
 public class QuickstepProcessInitializer extends MainProcessInitializer {
 
     private static final String TAG = "QuickstepProcessInitializer";
+
+    /** Written by ZeroOne Hub, 1 when on. */
+    private static final Uri FULL_ANIMATIONS_URI =
+            Settings.System.getUriFor("zeroone_full_launcher_animations");
 
     @Inject
     public QuickstepProcessInitializer() {
@@ -108,6 +119,7 @@ public class QuickstepProcessInitializer extends MainProcessInitializer {
         ViewRootImpl.setDebugWrongThreadInit(true);
 
         setupImageDecoder(context);
+        followAnimationPacing(context);
     }
 
     private void setupImageDecoder(Context context) {
@@ -121,4 +133,17 @@ public class QuickstepProcessInitializer extends MainProcessInitializer {
                 new LauncherProcessImageListener(maxMemoryBytes, allowedMimeTypes));
     }
 
+    /**
+     * Draws the animations of the launcher from start to end on phones that are late with frames,
+     * when that is turned on in ZeroOne Hub. Only offered on devices that ask for it.
+     */
+    private static void followAnimationPacing(Context context) {
+        THREAD_POOL_EXECUTOR.execute(() ->
+                SettingsCache.INSTANCE.get(context)
+                        .getListenableRef(FULL_ANIMATIONS_URI)
+                        .forEach(IMMEDIATE_EXECUTOR, enabled -> {
+                            AnimationPacer.setEnabled(enabled);
+                            return null;
+                        }));
+    }
 }
