@@ -216,6 +216,13 @@
             android:authorities="${applicationId}.grid_control"
             android:exported="true" />
 
+        <!-- Read by Wallpaper & style. The images can be personal photos. -->
+        <provider
+            android:name="com.android.launcher3.data.wallpaper.WallpaperHistoryProvider"
+            android:authorities="${applicationId}.wallpaper_history"
+            android:permission="android.permission.READ_WALLPAPER_INTERNAL"
+            android:exported="true" />
+
         <!--
         The settings activity. To extend point settings_fragment_name to appropriate fragment class
         -->

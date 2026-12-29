@@ -20,6 +20,8 @@ import com.android.launcher3.dagger.LauncherAppComponent
 import com.android.launcher3.dagger.LauncherAppSingleton
 import com.android.launcher3.data.AppDatabase
 import com.android.launcher3.data.wallpaper.Wallpaper
+import com.android.launcher3.data.wallpaper.WallpaperHistoryProvider
+import com.android.launcher3.data.wallpaper.WallpaperHistoryProvider.Companion.historyKey
 import com.android.launcher3.util.DaggerSingletonObject
 import com.android.launcher3.util.SafeCloseable
 
@@ -62,7 +64,11 @@ class WallpaperService @Inject constructor(
      * have changed; it is a no-op if this wallpaper id has already been handled.
      */
     suspend fun saveWallpaper(wallpaperManager: WallpaperManager) {
-        if (wallpaperManager.wallpaperInfo != null) return
+        if (wallpaperManager.wallpaperInfo != null) {
+            // Live wallpapers are not in the list, but none of its images is in use any more.
+            WallpaperHistoryProvider.notifyChange(context)
+            return
+        }
 
         runCatching {
             withContext(Dispatchers.IO) {
@@ -70,18 +76,46 @@ class WallpaperService @Inject constructor(
                     val wallpaperId = wallpaperManager.getWallpaperId(WallpaperManager.FLAG_SYSTEM)
                     if (wallpaperId == lastHandledWallpaperId) return@withLock
 
+                    // Set from this list in Wallpaper & style: the system only returns the part
+                    // that is visible on the screen, which would be added as another image.
+                    val fromHistory =
+                        getHistoryKey(wallpaperManager)?.let { key ->
+                            dao.getTopWallpapers().firstOrNull { it.historyKey == key }
+                        }
+                    if (fromHistory != null) {
+                        promoteToRank0(fromHistory.id, System.currentTimeMillis())
+                        lastHandledWallpaperId = wallpaperId
+                        WallpaperHistoryProvider.notifyChange(context)
+                        return@withLock
+                    }
+
                     val currentBitmap = captureWallpaperBitmap(wallpaperManager) ?: run {
                         Log.w(TAG, "Unable to capture current wallpaper bitmap")
                         return@withLock
                     }
                     saveWallpaperLocked(bitmapToByteArray(currentBitmap))
                     lastHandledWallpaperId = wallpaperId
+                    WallpaperHistoryProvider.notifyChange(context)
                 }
             }
         }.onFailure {
             Log.e(TAG, "Error reading current wallpaper: ${it.message}", it)
         }
     }
+
+    /** The key of the history image that Wallpaper & style has set, or null for any other image. */
+    private fun getHistoryKey(wallpaperManager: WallpaperManager): String? =
+        runCatching {
+                wallpaperManager
+                    .getWallpaperInstance(FLAG_SYSTEM)
+                    ?.description
+                    ?.content
+                    ?.getString(PICKER_KEY_UNIQUE_ID)
+                    ?.takeIf { it.startsWith(PICKER_HISTORY_ID_PREFIX) }
+                    ?.removePrefix(PICKER_HISTORY_ID_PREFIX)
+            }
+            .onFailure { Log.w(TAG, "getWallpaperInstance failed: ${it.message}") }
+            .getOrNull()
 
     private fun captureWallpaperBitmap(wallpaperManager: WallpaperManager): Bitmap? {
         wallpaperManager.drawable?.let { drawable ->
@@ -181,6 +215,7 @@ class WallpaperService @Inject constructor(
                     if (newId == 0) return@withLock false
                     promoteToRank0(wallpaper.id, System.currentTimeMillis())
                     lastHandledWallpaperId = newId
+                    WallpaperHistoryProvider.notifyChange(context)
                     if (LauncherPrefs.WALLPAPER_CAROUSEL_LOCKSCREEN.get(context)) {
                         wallpaperManager.setBitmap(
                             bmp, null, true, FLAG_LOCK
@@ -242,6 +277,10 @@ class WallpaperService @Inject constructor(
         private const val KEY_LAST_HANDLED_ID = "last_handled_system_wallpaper_id"
         private const val NO_ID = -1
         private const val MAX_WALLPAPERS = 4
+
+        // Written by WallpaperPicker2, see WallpaperDescriptionUtils and WallpaperHistoryClient.
+        private const val PICKER_KEY_UNIQUE_ID = "picker_metadata_unique_id"
+        private const val PICKER_HISTORY_ID_PREFIX = "launcher_history:"
 
         private val LAST_HANDLED_WALLPAPER_ID: ConstantItem<Int> =
             LauncherPrefs.nonRestorableItem(
